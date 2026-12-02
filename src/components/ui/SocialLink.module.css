@@ -1,0 +1,64 @@
+.link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+}
+
+.link:hover {
+  transform: translateY(-3px);
+}
+
+.iconBox {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+  color: var(--cyan);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  border-radius: 12px;
+  background: rgba(34, 211, 238, 0.1);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.label {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-500);
+}
+
+/* Long addresses wrap instead of running off a small screen */
+.value {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--text-100);
+}
+
+.arrow {
+  flex: none;
+  font-size: 1.25rem;
+  color: var(--text-500);
+  transition:
+    color var(--transition),
+    transform var(--transition);
+}
+
+.link:hover .arrow {
+  color: var(--cyan);
+  transform: translate(2px, -2px);
+}
+
+@media (hover: none) {
+  .link:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,20 @@
+.card {
+  position: relative;
+  isolation: isolate;
+  will-change: transform;
+}
+
+/* The glow sits behind the card's content but above its background */
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.card:hover .glow {
+  opacity: 1;
+}

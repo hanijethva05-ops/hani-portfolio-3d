@@ -1,0 +1,78 @@
+.item {
+  position: relative;
+  padding-left: 2.25rem;
+}
+
+/* The glowing line that joins one entry to the next */
+.item::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 1.5rem;
+  bottom: -1.5rem;
+  width: 2px;
+  background: linear-gradient(var(--cyan), var(--violet));
+  opacity: 0.5;
+}
+
+.item:last-child::before {
+  display: none;
+}
+
+.dot {
+  position: absolute;
+  left: 0;
+  top: 1.2rem;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--cyan);
+  border-radius: 50%;
+  background: var(--bg-900);
+  box-shadow: var(--glow-cyan);
+}
+
+.card {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.title {
+  font-size: var(--fs-h3);
+}
+
+.subtitle {
+  margin-top: 0.2rem;
+  color: var(--text-300);
+}
+
+.period {
+  padding: 0.3rem 0.85rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  color: var(--cyan);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  border-radius: var(--radius-pill);
+  background: rgba(34, 211, 238, 0.08);
+}
+
+.chip {
+  justify-self: start;
+  padding: 0.25rem 0.8rem;
+  font-size: 0.85rem;
+  color: var(--text-100);
+  border: 1px solid rgba(139, 92, 246, 0.45);
+  border-radius: var(--radius-pill);
+  background: rgba(139, 92, 246, 0.15);
+}
+
+.description {
+  color: var(--text-300);
+}

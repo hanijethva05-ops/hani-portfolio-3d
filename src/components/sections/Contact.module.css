@@ -1,0 +1,60 @@
+.grid {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.links {
+  display: grid;
+  gap: 1rem;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+  color: var(--text-300);
+}
+
+.location svg {
+  color: var(--cyan);
+}
+
+.resume {
+  margin-top: 0.5rem;
+}
+
+/* ---------- Globe ---------- */
+.globe {
+  position: relative;
+  height: 320px;
+}
+
+.globe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.22), transparent 60%),
+    radial-gradient(circle at 70% 30%, rgba(139, 92, 246, 0.25), transparent 55%);
+  filter: blur(30px);
+}
+
+@media (min-width: 768px) {
+  .globe {
+    height: 400px;
+  }
+}
+
+@media (min-width: 1025px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+  .globe {
+    height: 460px;
+  }
+}

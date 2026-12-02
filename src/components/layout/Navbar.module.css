@@ -1,0 +1,192 @@
+.header {
+  position: fixed;
+  top: 12px;
+  left: 0;
+  right: 0;
+  z-index: var(--z-nav);
+  display: flex;
+  justify-content: center;
+  padding-inline: 1rem;
+  pointer-events: none;
+}
+
+.nav {
+  position: relative;
+  width: 100%;
+  max-width: var(--container);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.65rem 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  pointer-events: auto;
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+/* After scrolling: more solid, with a soft glow */
+.scrolled {
+  background: var(--glass-bg-strong);
+  border-color: rgba(34, 211, 238, 0.28);
+  box-shadow: var(--shadow-glass), 0 0 24px rgba(139, 92, 246, 0.25);
+}
+
+/* ---------- Logo ---------- */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--text-100);
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--bg-900);
+  background: var(--gradient-brand);
+  box-shadow: var(--glow-violet);
+}
+
+.brandName {
+  font-size: 1.05rem;
+}
+
+/* ---------- Desktop links ---------- */
+.links {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.link {
+  position: relative;
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text-300);
+  border-radius: var(--radius-pill);
+  transition: color var(--transition-fast);
+}
+
+.link:hover,
+.linkActive {
+  color: var(--text-100);
+}
+
+.linkLabel {
+  position: relative;
+  z-index: 1;
+}
+
+/* The glowing shape behind the active link */
+.pill {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  background: rgba(34, 211, 238, 0.12);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  box-shadow: var(--glow-cyan);
+}
+
+/* ---------- Menu button (phones and tablets) ---------- */
+.burger {
+  display: none;
+  width: 42px;
+  height: 42px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.burgerLine {
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text-100);
+  transition:
+    transform var(--transition),
+    opacity var(--transition-fast);
+}
+
+.burgerOpen .burgerLine:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.burgerOpen .burgerLine:nth-child(2) {
+  opacity: 0;
+}
+.burgerOpen .burgerLine:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- Mobile menu panel ---------- */
+.mobileMenu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 1rem;
+  right: 1rem;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: 0.75rem;
+  border-radius: var(--radius-lg);
+  pointer-events: auto;
+}
+
+.mobileList {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.mobileLink {
+  display: block;
+  padding: 0.8rem 1rem;
+  font-weight: 500;
+  color: var(--text-300);
+  border-radius: var(--radius-sm);
+}
+
+.mobileLink:hover,
+.mobileLinkActive {
+  color: var(--text-100);
+  background: rgba(34, 211, 238, 0.1);
+}
+
+.mobileLinkActive {
+  box-shadow: inset 3px 0 0 var(--cyan);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .links {
+    display: none;
+  }
+  .burger {
+    display: flex;
+  }
+}
+
+@media (min-width: 1025px) {
+  .mobileMenu {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .brandName {
+    display: none;
+  }
+}
